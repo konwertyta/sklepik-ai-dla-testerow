@@ -1,0 +1,24 @@
+name: Testy Sklepiku (AI dla testerow)
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  testy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobranie kodu
+        uses: actions/checkout@v4
+      - name: Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Instalacja zaleznosci
+        run: npm install
+      - name: Start aplikacji w tle
+        run: |
+          node server.js &
+          npx --yes wait-on http://localhost:3100/api/health
+      - name: Testy API (Newman - kolekcja Postman)
+        run: |
+          npm install -g newman
+          newman run postman/sklepik_collection.json

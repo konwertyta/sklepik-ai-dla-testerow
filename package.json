@@ -1,0 +1,12 @@
+{
+  "name": "sklepik-demo",
+  "version": "1.0.0",
+  "description": "Aplikacja demo (Sklepik JSystems) - wspolny cel testow dla artykulu AI dla testerow",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

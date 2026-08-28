@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sklepik JSystems - demo</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">Sklepik<span>JSystems</span> - demo</div>
+    <nav>
+      <a href="/">Produkty</a>
+      <a href="/sklep.html">Zloz zamowienie</a>
+      <a href="/regulamin.html">Regulamin</a>
+      <a href="/promocje.html">Promocje</a>
+      <a href="https://jsystems.pl" target="_blank" rel="noopener">JSystems.pl</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Nasze produkty</h1>
+    <p class="lead">Aplikacja demonstracyjna do nauki testowania. Dane sa fikcyjne.</p>
+    <div class="grid" id="grid">Ladowanie...</div>
+  </main>
+  <footer>
+    <div>Linki:
+      <a href="/sklep.html">Sklep</a>
+      <a href="/api/health">Status API</a>
+      <a href="/regulamin.html">Regulamin</a>
+      <a href="http://sklepik-demo-nieistnieje.invalid">Dostawca</a>
+    </div>
+  </footer>
+  <script>
+    fetch('/api/products').then(r => r.json()).then(data => {
+      document.getElementById('grid').innerHTML = data.items.map(p => `
+        <div class="card">
+          <span class="badge">${p.category}</span>
+          <h3>${p.name}</h3>
+          <div class="price">${p.price.toFixed(2)} zl</div>
+          <div class="stock ${p.stock === 0 ? 'out' : ''}">${p.stock === 0 ? 'Brak w magazynie' : 'W magazynie: ' + p.stock}</div>
+        </div>`).join('');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# Test wydajnosciowy Artillery dla Sklepiku.
+# Uruchomienie:  artillery run artillery_sklepik.yml
+config:
+  target: "http://localhost:3100"
+  phases:
+    - duration: 20
+      arrivalRate: 5
+      name: "Rozgrzewka"
+    - duration: 20
+      arrivalRate: 20
+      name: "Szczyt obciazenia"
+  defaults:
+    headers:
+      Content-Type: "application/json"
+scenarios:
+  - name: "Przegladanie i zamowienie"
+    flow:
+      - get:
+          url: "/api/products"
+          capture:
+            - json: "$.items[0].id"
+              as: "pid"
+      - think: 1
+      - post:
+          url: "/api/orders"
+          json:
+            productId: "{{ pid }}"
+            qty: 1
+          expect:
+            - statusCode: 201

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zloz zamowienie - Sklepik JSystems</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">Sklepik<span>JSystems</span> - demo</div>
+    <nav>
+      <a href="/">Produkty</a>
+      <a href="/sklep.html">Zloz zamowienie</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Zloz zamowienie</h1>
+    <p class="lead">Wybierz produkt i podaj ilosc. Formularz uzyty w tescie E2E (Cypress).</p>
+    <div class="panel">
+      <label for="product">Produkt</label>
+      <select id="product" data-cy="product"></select>
+      <label for="qty">Ilosc</label>
+      <input type="number" id="qty" data-cy="qty" value="1" min="1">
+      <button id="order-btn" data-cy="order-btn">Zloz zamowienie</button>
+      <div id="result" data-cy="result"></div>
+    </div>
+  </main>
+  <script>
+    const sel = document.getElementById('product');
+    fetch('/api/products').then(r => r.json()).then(data => {
+      sel.innerHTML = data.items.map(p => `<option value="${p.id}">${p.name} (${p.price.toFixed(2)} zl)</option>`).join('');
+    });
+    document.getElementById('order-btn').addEventListener('click', () => {
+      const productId = Number(sel.value);
+      const qty = Number(document.getElementById('qty').value);
+      const box = document.getElementById('result');
+      fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ productId, qty }) })
+        .then(async r => {
+          const data = await r.json();
+          if (r.ok) { box.className = 'ok'; box.textContent = `Zamowienie #${data.id} przyjete: ${data.qty} x ${data.productName}, razem ${data.total.toFixed(2)} zl`; }
+          else { box.className = 'err'; box.textContent = `Blad: ${data.message || data.error}`; }
+        });
+    });
+  </script>
+</body>
+</html>
