@@ -1,4 +1,4 @@
-name: Testy Sklepiku (AI dla testerow)
+name: Testy Sklepiku (AI dla testerów)
 on:
   push:
   workflow_dispatch:
@@ -12,7 +12,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Instalacja zaleznosci
+      - name: Instalacja zależności
         run: npm install
       - name: Start aplikacji w tle
         run: |

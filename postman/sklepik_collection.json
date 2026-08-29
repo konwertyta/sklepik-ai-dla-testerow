@@ -8,45 +8,122 @@
   ],
   "item": [
     {
-      "name": "Lista produktow",
-      "request": { "method": "GET", "url": "{{baseUrl}}/api/products" },
-      "event": [ { "listen": "test", "script": { "exec": [
-        "pm.test('status 200', () => pm.response.to.have.status(200));",
-        "const b = pm.response.json();",
-        "pm.test('zwraca 6 produktow', () => pm.expect(b.count).to.eql(6));",
-        "pm.test('items to tablica', () => pm.expect(b.items).to.be.an('array'));"
-      ] } } ]
+      "name": "Lista produktów",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const b = pm.response.json();",
+              "pm.test('zwraca 6 produktów', () => pm.expect(b.count).to.eql(6));",
+              "pm.test('items to tablica', () => pm.expect(b.items).to.be.an('array'));",
+              "pm.test('pierwszy produkt ma nazwę i cenę', () => {",
+              "  pm.expect(b.items[0]).to.have.property('name');",
+              "  pm.expect(b.items[0]).to.have.property('price');",
+              "});"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "Produkt po id",
-      "request": { "method": "GET", "url": "{{baseUrl}}/api/products/5" },
-      "event": [ { "listen": "test", "script": { "exec": [
-        "pm.test('status 200', () => pm.response.to.have.status(200));",
-        "pm.test('zwraca produkt o id 5', () => pm.expect(pm.response.json().id).to.eql(5));"
-      ] } } ]
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products/5"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('zwraca produkt o id 5', () => pm.expect(pm.response.json().id).to.eql(5));"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "Logowanie - poprawne dane",
-      "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\"username\":\"tester\",\"password\":\"Test123!\"}" }, "url": "{{baseUrl}}/api/login" },
-      "event": [ { "listen": "test", "script": { "exec": [
-        "pm.test('status 200', () => pm.response.to.have.status(200));",
-        "pm.test('zwraca token', () => pm.expect(pm.response.json()).to.have.property('token'));"
-      ] } } ]
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\"username\":\"tester\",\"password\":\"Test123!\"}" },
+        "url": "{{baseUrl}}/api/login"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('zwraca token', () => pm.expect(pm.response.json()).to.have.property('token'));"
+            ]
+          }
+        }
+      ]
     },
     {
-      "name": "Zamowienie 2 sztuk",
-      "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\"productId\":1,\"qty\":2}" }, "url": "{{baseUrl}}/api/orders" },
-      "event": [ { "listen": "test", "script": { "exec": [
-        "pm.test('status 201', () => pm.response.to.have.status(201));",
-        "pm.test('suma = 78 zl', () => pm.expect(pm.response.json().total).to.eql(78));"
-      ] } } ]
+      "name": "Logowanie - złe hasło (negatywny)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\"username\":\"tester\",\"password\":\"zle\"}" },
+        "url": "{{baseUrl}}/api/login"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 401', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
     },
     {
-      "name": "Produkt nieistniejacy (negatywny)",
-      "request": { "method": "GET", "url": "{{baseUrl}}/api/products/999" },
-      "event": [ { "listen": "test", "script": { "exec": [
-        "pm.test('status 404', () => pm.response.to.have.status(404));"
-      ] } } ]
+      "name": "Zamówienie 2 sztuk",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\"productId\":1,\"qty\":2}" },
+        "url": "{{baseUrl}}/api/orders"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 201', () => pm.response.to.have.status(201));",
+              "pm.test('suma = 78 zł', () => pm.expect(pm.response.json().total).to.eql(78));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Produkt nieistniejący (negatywny)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products/999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 404', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

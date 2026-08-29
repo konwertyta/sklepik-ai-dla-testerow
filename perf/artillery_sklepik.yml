@@ -1,4 +1,4 @@
-# Test wydajnosciowy Artillery dla Sklepiku.
+# Test wydajnościowy Artillery dla Sklepiku.
 # Uruchomienie:  artillery run artillery_sklepik.yml
 config:
   target: "http://localhost:3100"
@@ -8,12 +8,12 @@ config:
       name: "Rozgrzewka"
     - duration: 20
       arrivalRate: 20
-      name: "Szczyt obciazenia"
+      name: "Szczyt obciążenia"
   defaults:
     headers:
       Content-Type: "application/json"
 scenarios:
-  - name: "Przegladanie i zamowienie"
+  - name: "Przeglądanie i zamówienie"
     flow:
       - get:
           url: "/api/products"

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""DeadLink checker - pobiera strone, wyciaga linki i sprawdza, ktore sa martwe.
+"""DeadLink checker - pobiera stronę, wyciąga linki i sprawdza, które są martwe.
+
+Przykład własnego narzędzia, które tester może wygenerować z pomocą AI w kilka minut.
 Uruchomienie:  python deadlink_checker.py http://localhost:3100/
 """
 import sys
@@ -19,6 +21,7 @@ def fetch(url):
 def main():
     html = fetch(START).read().decode("utf-8", "replace")
     hrefs = re.findall(r'href="([^"#]+)"', html)
+
     seen, results = set(), []
     for href in hrefs:
         url = urllib.parse.urljoin(START, href)
@@ -33,9 +36,13 @@ def main():
         except URLError as e:
             code, status = "-", f"MARTWY ({e.reason})"
         results.append((code, status, url))
-    print(f"Sprawdzono {len(results)} linkow na stronie {START}\n")
+
+    print(f"Sprawdzono {len(results)} linków na stronie {START}\n")
+    print(f"{'KOD':>4}  {'STATUS':<26} URL")
+    print("-" * 76)
     for code, status, url in results:
         print(f"{str(code):>4}  {status:<26} {url}")
+
     dead = [r for r in results if r[1].startswith("MARTWY")]
     print(f"\nMartwe linki: {len(dead)} / {len(results)}")
     sys.exit(1 if dead else 0)
